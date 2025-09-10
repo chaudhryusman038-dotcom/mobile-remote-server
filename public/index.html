@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Remote Profiles</title>
+  <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+</head>
+<body>
+  <h1>Available Profiles</h1>
+  <ul id="profiles"></ul>
+
+  <script>
+    const socket = io();
+
+    socket.on("profiles-update", (profiles) => {
+      const list = document.getElementById("profiles");
+      list.innerHTML = "";
+      profiles.forEach(p => {
+        const li = document.createElement("li");
+        li.innerText = p;
+        li.onclick = () => {
+          alert("Clicked profile: " + p);
+          // yahan WebRTC connect karna hoga (baad mein add hoga)
+        };
+        list.appendChild(li);
+      });
+    });
+  </script>
+</body>
+</html>
